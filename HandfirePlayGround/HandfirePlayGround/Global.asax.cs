@@ -21,16 +21,7 @@ namespace HandfirePlayGround
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-            // 從 Web.config 讀取連線字串
-            string connectionString = ConfigurationManager.ConnectionStrings["HangfireConnection"].ConnectionString;
-
-            // 1. 設定 Hangfire 使用 SQL Server 作為其持久化儲存
-            //    它會在第一次執行時自動創建所需的表格
-            GlobalConfiguration.Configuration.UseSqlServerStorage(connectionString);
-
-            // 2. 啟動 Hangfire Server
-            //    這個 Server 會持續輪詢資料庫以執行排程好的任務
-            new BackgroundJobServer();
+            
         }
     }
 }
